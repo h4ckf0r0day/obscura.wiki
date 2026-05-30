@@ -40,27 +40,32 @@ A bare block starting with `const` or `let` returns `null` because V8 gives top-
 
 ## Wait for the right moment
 
-Default is `domcontentloaded`. For SPAs that need JS to finish booting:
+CLI default is `load`. For faster returns on slow sites:
 
 ```bash
-obscura fetch https://my-spa.example --wait-until load --eval "document.title"
+obscura fetch https://my-spa.example --wait-until domcontentloaded --eval "document.title"
 ```
 
 | Level              | Returns when                                  |
 | ------------------ | --------------------------------------------- |
-| `domcontentloaded` | HTML parsed, scripts ran (default)            |
-| `load`             | All subresources finished                     |
+| `domcontentloaded` | HTML parsed, scripts ran                      |
+| `load`             | All subresources finished (default)           |
 | `networkidle2`     | ≤2 network connections active for 500ms       |
 | `networkidle0`     | 0 network connections active for 500ms        |
+
+(When driving obscura via Puppeteer or Playwright the default is `domcontentloaded` to match client expectations.)
 
 ## Common flags
 
 ```
 --user-agent "..."        Override the User-Agent
---timeout 30000           Navigation timeout in ms (default 30000)
---proxy http://host:port  Route through a proxy
---stealth                 Stealth client (TLS fingerprint, tracker blocking)
---quiet                   Suppress info logging
+--timeout 30                Navigation timeout in seconds (default 30)
+--wait 5                    Extra wait after the page settles, in seconds (default 5)
+--selector ".main"          CSS selector to narrow output to
+--proxy http://host:port    Route through a proxy
+--stealth                   Stealth client (TLS fingerprint, tracker blocking)
+-o, --output file.html      Write output to a file
+-q, --quiet                 Suppress info logging
 ```
 
 Full list: [CLI reference](CLI-reference).
