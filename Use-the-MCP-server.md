@@ -22,9 +22,38 @@ obscura mcp --stealth --proxy http://proxy.example.com:8080
 
 ## Tools exposed
 
-- `fetch`: load a URL, return rendered HTML or text.
-- `extract`: load a URL, return markdown, links, or assets.
-- `eval`: load a URL, run a JS expression, return the result.
+The server keeps a live browser session, so tools operate on the current page rather than taking a URL each call. Navigate first, then read or act.
+
+Navigation and lifecycle:
+
+- `browser_navigate`, `browser_back`, `browser_forward`, `browser_reload`, `browser_close`
+
+Read the page:
+
+- `browser_snapshot`: accessibility/DOM snapshot of the current page.
+- `browser_markdown`, `browser_links`, `browser_extract`: page as markdown, link list, or structured content.
+- `browser_interactive_elements`, `browser_detect_forms`: actionable elements and form fields.
+- `browser_get_attribute`, `browser_count`, `browser_search`: read an attribute, count matches, find text.
+
+Interact:
+
+- `browser_click`, `browser_fill`, `browser_fill_form`, `browser_type`, `browser_press_key`, `browser_select_option`, `browser_scroll`
+
+Wait and run JS:
+
+- `browser_wait_for`, `browser_wait_for_text`, `browser_evaluate`
+
+Diagnostics:
+
+- `browser_network_requests`, `browser_console_messages`
+
+Cookies and storage:
+
+- `browser_get_cookies`, `browser_set_cookie`, `browser_clear_cookies`, `browser_storage_state`, `browser_set_storage_state`
+
+Tabs:
+
+- `browser_tab_new`, `browser_tab_list`, `browser_tab_switch`, `browser_tab_close`
 
 ## Claude Desktop
 

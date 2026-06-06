@@ -129,10 +129,17 @@ RUST_LOG=obscura=debug obscura serve
 
 `--verbose` enables info-level logs. `RUST_LOG=obscura=debug` enables debug-level. Logs go to stderr.
 
-## Tuning navigation timeout
+## Reliability and timeouts
+
+The engine is hardened so one page cannot hang, crash, or wedge a worker. A V8 watchdog terminates runaway scripts and microtask storms, DOM ops are panic-safe, cyclic DOM mutations are rejected, and the CDP server terminates any single command that overruns its budget so a hung session cannot stall the others. Scripted `fetch()`/XHR and navigation are timeout-bounded. You can point the server at arbitrary or heavy pages without a stuck worker.
+
+Tune the bounds with environment variables (see [Environment variables](Environment-variables)):
 
 ```bash
-OBSCURA_NAV_TIMEOUT_MS=60000 obscura serve
+OBSCURA_NAV_TIMEOUT_MS=60000 \
+OBSCURA_CDP_COMMAND_TIMEOUT_MS=30000 \
+OBSCURA_FETCH_TIMEOUT_MS=20000 \
+  obscura serve
 ```
 
-Default is 30 seconds.
+`OBSCURA_NAV_TIMEOUT_MS` is the per-navigation ceiling (default 30000). `OBSCURA_CDP_COMMAND_TIMEOUT_MS` is the per-CDP-command V8 deadline (default 60000, `0` disables). `OBSCURA_FETCH_TIMEOUT_MS` bounds scripted fetch/XHR and module loads (default 30000).

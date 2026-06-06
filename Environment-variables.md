@@ -20,6 +20,22 @@ Hard ceiling on a single navigation. Default 30000 (30 seconds). Applies to `Pag
 OBSCURA_NAV_TIMEOUT_MS=60000 obscura serve
 ```
 
+### `OBSCURA_CDP_COMMAND_TIMEOUT_MS`
+
+Per-command deadline for the CDP server. A hung page (a runaway `Runtime.evaluate`, a synchronous DOM op) is terminated after this budget so one bad session cannot hold the shared V8 lock and stall the others. Default 60000 (60 seconds); `0` disables it. Navigation self-bounds via `OBSCURA_NAV_TIMEOUT_MS` well under this.
+
+```bash
+OBSCURA_CDP_COMMAND_TIMEOUT_MS=30000 obscura serve
+```
+
+### `OBSCURA_FETCH_TIMEOUT_MS`
+
+Request timeout for scripted `fetch()`, `XMLHttpRequest`, and ES-module loads. Without it a request to a server that accepts the connection but never responds (including a CORS preflight) hangs forever and the XHR is stuck with no completion event. Default 30000 (30 seconds).
+
+```bash
+OBSCURA_FETCH_TIMEOUT_MS=15000 obscura serve
+```
+
 ### `OBSCURA_PROXY`
 
 Default proxy URL used by `obscura-worker` for the parallel `scrape` command when no `--proxy` flag is set.

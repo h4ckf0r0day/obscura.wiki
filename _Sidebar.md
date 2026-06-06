@@ -13,6 +13,7 @@
 - [Use with Puppeteer](Use-with-Puppeteer)
 - [Use with Playwright](Use-with-Playwright)
 - [Use the MCP server](Use-the-MCP-server)
+- [Use as a Rust library](Use-as-a-Rust-library)
 - [Persist cookies and storage](Persist-cookies-and-storage)
 - [Intercept and modify requests](Intercept-and-modify-requests)
 - [Run in production at scale](Run-in-production-at-scale)
