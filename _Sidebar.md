@@ -1,3 +1,7 @@
+[Official documentation](https://github.com/h4ckf0r0day/obscura/tree/main/docs)
+
+[Wiki home](Home)
+
 **Quickstart**
 
 - [Installation](Installation)
@@ -13,6 +17,7 @@
 - [Use with Puppeteer](Use-with-Puppeteer)
 - [Use with Playwright](Use-with-Playwright)
 - [Use the MCP server](Use-the-MCP-server)
+- [Watch agent sessions live](Watch-agent-sessions-live)
 - [Use as a Rust library](Use-as-a-Rust-library)
 - [Persist cookies and storage](Persist-cookies-and-storage)
 - [Intercept and modify requests](Intercept-and-modify-requests)
@@ -21,6 +26,7 @@
 **Reference**
 
 - [CLI reference](CLI-reference)
+- [CDP media reference](CDP-media)
 - [Environment variables](Environment-variables)
 
 **Contributing**

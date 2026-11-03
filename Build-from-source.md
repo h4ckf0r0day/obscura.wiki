@@ -1,35 +1,75 @@
 ## Requirements
 
-- Rust 1.75+ ([rustup.rs](https://rustup.rs))
+- Current stable Rust ([rustup.rs](https://rustup.rs))
 - C compiler (gcc or clang)
 - ~5 GB free disk space (V8 compiles from source on first build)
 
-First build takes about 5 minutes. Incremental builds are seconds.
+Build time depends on the machine and cache state. Cargo reuses unchanged
+dependencies, but a release source edit can still require substantial compilation
+and linking. For the scoped incremental runtime workflow, see
+[Fast edit/test loop](Testing-and-debugging#fast-edittest-loop).
 
 ## Build
 
 ```bash
 git clone https://github.com/h4ckf0r0day/obscura.git
 cd obscura
-cargo build --release
+cargo build --release -p obscura-cli --bins --features render
 ```
 
 Binary is at `./target/release/obscura`.
 
-## With stealth
+This produces the release binary with geometry, screenshots, screencasting,
+and PDF export.
+
+## Rendering and stealth
 
 ```bash
-cargo build --release --features stealth
+cargo build --release -p obscura-cli --bins --features render,stealth
 ```
 
-Adds TLS fingerprint randomization and the tracker blocklist. See [Configure stealth and proxies](Configure-stealth-and-proxies).
+This is the complete rendering build with the stealth wreq/BoringSSL transport,
+a consistent browser TLS fingerprint, browser-identity protections, and tracker
+blocklist. See [Configure stealth and proxies](Configure-stealth-and-proxies).
+
+## Without rendering
+
+```bash
+cargo build --release -p obscura-cli --bins --no-default-features
+cargo build --release -p obscura-cli --bins --no-default-features --features stealth
+```
+
+The second command keeps stealth while excluding layout, screenshots,
+screencasting, and PDF export.
+
+The stealth feature builds BoringSSL and generates Rust bindings. In addition
+to the default requirements, install CMake, Clang, and the libclang/LLVM
+development libraries. On Ubuntu/Debian:
+
+```bash
+sudo apt-get install build-essential cmake clang libclang-dev llvm-dev
+```
+
+On macOS, install the Xcode Command Line Tools and CMake. On Windows, install
+the Visual Studio C++ Build Tools, CMake, and LLVM/Clang. Ensure the directory
+containing `libclang` is available through `LIBCLANG_PATH` if bindgen cannot
+locate it automatically.
+
+On macOS 26 with the standalone Command Line Tools, Apple Clang may not find
+libc++ while compiling BoringSSL. Use the active SDK for that build:
+
+```bash
+SDK_PATH="$(xcrun --show-sdk-path)"
+SDKROOT="$SDK_PATH" CXXFLAGS="-isystem $SDK_PATH/usr/include/c++/v1" \
+  cargo build --release -p obscura-cli --bins --features render,stealth
+```
 
 ## OpenSSL on older systems
 
 If the build fails on the vendored OpenSSL with an AVX-512 assembler error (common on older VPS hosts):
 
 ```bash
-OPENSSL_NO_VENDOR=1 cargo build --release
+OPENSSL_NO_VENDOR=1 cargo build --release -p obscura-cli --bins --features render
 ```
 
 Uses the system OpenSSL instead.
@@ -44,17 +84,21 @@ Uses the system OpenSSL instead.
 Install system-wide:
 
 ```bash
-cargo install --path crates/obscura-cli
+cargo install --path crates/obscura-cli --features render
 ```
 
 ## Tests
 
 ```bash
-cargo test --release
+cargo nextest run --release --features render --no-fail-fast
 ```
 
-Integration suite:
+CDP integration tests are registered in `crates/obscura-cdp/tests/integration.rs`.
+Run them with:
 
 ```bash
-python3 tests/test_all.py
+cargo nextest run --release --features render -p obscura-cdp --test integration
 ```
+
+Use `cargo nextest`, not `cargo test`: runtime tests require process isolation
+to keep V8 runtime state isolated.
