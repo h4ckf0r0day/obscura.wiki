@@ -12,6 +12,7 @@
 **Guides**
 
 - [Build from source](Build-from-source)
+- [WebGL 1 preview (Linux x86-64)](WebGL-preview)
 - [Configure stealth and proxies](Configure-stealth-and-proxies)
 - [Markdown extraction](Markdown-extraction)
 - [Use with Puppeteer](Use-with-Puppeteer)
