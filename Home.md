@@ -26,6 +26,7 @@ the wreq/BoringSSL transport and browser-identity protections.
 - [Build from source](Build-from-source)
 - [WebGL 1 preview (Linux x86-64)](WebGL-preview)
 - [Configure stealth and proxies](Configure-stealth-and-proxies)
+- [Manage identities](Manage-identities)
 - [Markdown extraction](Markdown-extraction)
 - [Use with Puppeteer](Use-with-Puppeteer)
 - [Use with Playwright](Use-with-Playwright)
